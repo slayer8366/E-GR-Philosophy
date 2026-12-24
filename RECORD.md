@@ -731,3 +731,31 @@ Seen and not asked about:
 - E-GR still has no check of RECORD.md's form; these three entries were verified by reading and by the quotation script only.
 
 **Notes:** Written by the Analyst. The check, the 4c script, the append-only count and `git status` were run after this entry was written and before the commit, and their results filled in above from that run. Next free ID: 2026-11-15-04.
+
+---
+
+**Kind:** intent
+
+**ID:** 2026-12-24-01
+
+**Timestamp:** 2026-12-24T14:16:33Z
+
+**Title:** The backup-before-merge procedure for E-GR
+
+**Change:**
+
+1. RECORD.md: append a decision entry, 2026-12-24-02, holding the operator's ruling on where backups are kept and the approval of the procedure's wording.
+2. BACKUP.md: new file, holding the procedure in the wording the operator approved.
+3. RECORD.md: append a terminal entry, 2026-12-24-03, closing this intent.
+
+**Scope boundary:** RECORD.md (appended lines only) and the new file BACKUP.md, on branch claude/vibrant-lovelace-zo7dpr. Out of scope: every other file, creating the `backup` branch on the remote, merging, a pull request, task T3, and the findings of reports/2026-11-15-01.md.
+
+**Baseline:** the branch was at c8812e8 with no work of its own and was fast-forwarded to t2b-2026-11-15 at b6d4bf2. On the remote, main is at c8812e8. RECORD.md at b6d4bf2 ends at 2026-11-15-03. No BACKUP.md exists. The deferred item this closes is in 2026-11-14-08, item 8; the go for the task is 2026-11-15-02, item 3, on the Planner's reading of the operator's words.
+
+**Prediction (outcome, planner):** the procedure text in BACKUP.md equals the approved wording, only RECORD.md and BACKUP.md differ from b6d4bf2, and no existing line of RECORD.md is removed or changed.
+
+**Finish line:** both files are committed, the comparisons in the prediction are run and recorded, and the branch is pushed and confirmed with `git ls-remote`.
+
+**Abort conditions:** any other file changes, an existing RECORD.md line changes, or a push is refused.
+
+**Notes:** Written by the Planner, who also executes this task under the operator's words quoted in 2026-12-24-02. The role split is not held in this session; stated here so a reader does not assume it was. There is no dispatch file.
