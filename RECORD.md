@@ -759,3 +759,66 @@ Seen and not asked about:
 **Abort conditions:** any other file changes, an existing RECORD.md line changes, or a push is refused.
 
 **Notes:** Written by the Planner, who also executes this task under the operator's words quoted in 2026-12-24-02. The role split is not held in this session; stated here so a reader does not assume it was. There is no dispatch file.
+
+---
+
+**Kind:** decision
+
+**ID:** 2026-12-24-02
+
+**Timestamp:** 2026-12-24T14:16:53Z
+
+**Title:** E-GR's backups are kept on a separate branch for now; the backup-before-merge procedure is approved
+
+**Exchange A, what the operator was told:** "Where do you want E-GR's backups kept? That answer unblocks the procedure, and then the merge."
+
+**Exchange A, the operator, verbatim:** "On a separate branch for now"
+
+**Exchange B, what the operator was told:** the full wording now in BACKUP.md, the scratch tests listed below, and the limits listed below. Then: "Do you approve this wording, and should I act as Planner and commit it to `claude/vibrant-lovelace-zo7dpr`?"
+
+**Exchange B, the operator, verbatim:** "Approved, act as Planner and commit it"
+
+**What it sets:**
+
+1. Backups are kept on a separate branch, for now.
+2. The procedure in BACKUP.md is adopted in the wording shown. The branch name `backup`, one branch for all backups, and the five steps were proposed by the Planner and approved by the operator. This closes the DEFER in 2026-11-14-08, item 8.
+3. The Planner role for this task.
+
+**Evidence shown to the operator:** run by the Planner on a scratch bare clone, not on GitHub. A first backup matched `main` at c8812e8. A `--no-ff` merge of b6d4bf2 completed without conflict. A second backup matched the new `main`, and the earlier base was still reachable. A fresh clone of `backup` had the same tree as `main`. After `main` was rewritten and force-pushed, the push to `backup` was refused as non-fast-forward. Not tested: GitHub itself, and step 4's rule that `main` is still at the noted hash.
+
+**Limits:** a branch in the same repository does not help if the repository is deleted or access to the account is lost. The rule against forcing or deleting `backup` is a convention unless branch protection is turned on.
+
+**OPEN for the operator:** a backup kept outside GitHub, to replace or join the branch that is in use "for now".
+
+**Not authorised by this:** creating the `backup` branch on the remote, or merging. The operator was told that both wait for a separate go.
+
+**Who decided:** the operator, for all three items.
+
+**Notes:** Written by the Planner in the session in which both exchanges took place, so the quotations are taken from the exchange itself. The times of the operator's messages were not available and are not given.
+
+---
+
+**Kind:** terminal
+
+**ID:** 2026-12-24-03
+
+**Timestamp:** 2026-12-24T14:16:53Z
+
+**Closes:** 2026-12-24-01
+
+**Outcome:** completed
+
+**Observed:**
+
+- The intent was committed alone and pushed first; `git ls-remote` showed the branch at badf6701c7cde05d9553a5b585ebbd673fe6ed80.
+- BACKUP.md from line 5 to its end equals the approved wording (`cmp`, no difference). Lines 1 to 4 are a title and a pointer to 2026-12-24-02, added by the Planner.
+- Against b6d4bf2, the changed files are BACKUP.md (added) and RECORD.md (modified), and no others. Lines removed from RECORD.md: 0.
+- Prediction (outcome, planner): right on all three parts.
+
+**Deviations:**
+
+- `check_transfer.py` was not run, because E-GD is not available in this session. None of the files it reads was changed.
+- The entries of 2026-12-24 carry no `Model` field. This session does not write model identifiers into record entries.
+- BACKUP.md is not named in README.md or BOOTSTRAP.md, which were out of scope. An agent that loads only BOOTSTRAP.md will not learn of the procedure.
+
+**Notes:** Written by the Planner. The hash of the commit carrying this entry cannot be written inside it. Next free ID: 2026-12-24-04.
