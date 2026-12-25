@@ -853,3 +853,68 @@ Seen and not asked about:
 **Abort conditions:** a passage to be replaced is not found exactly once, any other line changes, a check fails, or a push is refused.
 
 **Notes:** Written by the Planner, who also executes this task under the operator's words quoted in 2026-12-25-02. The role split is not held in this session. There is no dispatch file. The date in the IDs is the UTC date.
+
+---
+
+**Kind:** decision
+
+**ID:** 2026-12-25-02
+
+**Timestamp:** 2026-12-25T02:58:55Z
+
+**Title:** A1 is kept with a limit; the wording of the A1, G1, G2 and A2 corrections and the BACKUP.md pointers is approved
+
+**Exchange A, what the operator was told:** that the Separate Execution Contexts entry lets a report make a labelled inference about an untested context, that the Planner would keep this, and: "The limit I'd add is that such a statement can't appear as a result or a conclusion." Then: "Do you want to keep A1 with that limit, and should I draft the correction wording for your review?"
+
+**Exchange A, the operator, verbatim:** "Keep A1 with that limit, draft the correction wording"
+
+**Exchange B, what the operator was told:** the full replacement wording for every passage changed under 2026-12-25-01, and that amendment notes would be added. Also that G2 is the strictest change, since "An out-of-date control now blocks a new run, where before it only earned a label"; that G3 to G5 and the other minor findings stay open; and that approving the draft does not confirm all seven entries corrected under 2026-11-15-01. Then: "Do you approve this wording, and should I commit it to `claude/vibrant-lovelace-zo7dpr`?"
+
+**Exchange B, the operator, verbatim:** "Approved, commit it"
+
+**What it sets:**
+
+1. A1. A labelled inference about an untested context may stand in the discussion. It is never stated as a result or a conclusion.
+2. G1. With no validated range, the choice put to the Operator is to validate first or to leave the work out.
+3. G2. A run is not started while a control or calibration it depends on is out of date. A lapse found afterwards is kept and labelled.
+4. A2. The scope boundary and baseline are in the pre-registration lists of BOOTSTRAP.md item 1 and PHILOSOPHY.md line 99. Line 99 also gains controls and abort conditions.
+5. BOOTSTRAP.md item 13 and a README.md row point at BACKUP.md.
+
+**Supersedes:** the passages named in 2026-12-25-01, as they stood at 7f3d1d5. Their old wording stays readable there.
+
+**OPEN:** findings G3 to G5 and A3 to A6 of reports/2026-11-15-01.md; the five items deferred in 2026-11-15-02; and the operator's confirmation of the seven entries corrected under 2026-11-15-01, read in full.
+
+**Not authorised by this:** merging, or creating the `backup` branch on the remote.
+
+**Who decided:** the operator. The wording was written by the Planner and shown to the operator in full before approval.
+
+**Notes:** Written by the Planner in the session in which both exchanges took place. The times of the operator's messages were not available and are not given.
+
+---
+
+**Kind:** terminal
+
+**ID:** 2026-12-25-03
+
+**Timestamp:** 2026-12-25T02:58:55Z
+
+**Closes:** 2026-12-25-01
+
+**Outcome:** completed
+
+**Observed:**
+
+- The intent was committed alone and pushed first; `git ls-remote` showed the branch at 82d3b1e18e4bb14a52fe2be43c5b76c7165a43d4.
+- The edits were made by a script that required each old passage to occur exactly once and each new passage to occur exactly once afterwards. It finished without error.
+- The diff against 7f3d1d5 was read line by line. Outside RECORD.md it changes ENFORCEMENT.md lines 103, 115, 149, 155, 159, 181, 186 and 191, PHILOSOPHY.md lines 81 and 99, and BOOTSTRAP.md line 17, and adds BOOTSTRAP.md line 29 and README.md line 30. Nothing else.
+- `check_transfer.py` against a stand-in for E-GD's PHILOSOPHY.md: `counts: Carried 21, Code-only 8, New 6, Translated 16`, `PASS`, exit 0. The stand-in is the 45 headwords not bucketed New in E-GR's own GLOSSARY.md.
+- Positive control, scratch copy with the Checks Decay heading misspelled: two failures, one for the missing entry and one for the unknown headword.
+- Prediction (outcome, planner): right on every part.
+
+**Deviations:**
+
+- E-GD is not available in this session, so the check was not run against it. The stand-in is built from GLOSSARY.md and cannot show a disagreement between GLOSSARY.md and E-GD. GLOSSARY.md was not changed, and no headword was.
+- The corrected entries were not given a separate review, as T2 and T2b were. The Planner wrote, applied and checked them.
+- The entries of 2026-12-25 carry no `Model` field, for the reason given in 2026-12-24-03.
+
+**Notes:** Written by the Planner. The hash of the commit carrying this entry cannot be written inside it. Next free ID: 2026-12-25-04.

@@ -78,7 +78,7 @@ Each entry cites its E-GD source as `E-GD:line`, meaning the line of PHILOSOPHY.
 
 ## Testing and Verification Culture
 
-**Separate Execution Contexts:** Translated (E-GD:73). A result in one context is not a result in another. Agar is not grain, in vitro is not in vivo, a growth chamber is not a summer garage. Each context a study makes claims about is tested on its own. A statement about a context that was not tested is an inference, and is labelled as one. Amended under RECORD.md 2026-11-15-01.
+**Separate Execution Contexts:** Translated (E-GD:73). A result in one context is not a result in another. Agar is not grain, in vitro is not in vivo, a growth chamber is not a summer garage. Each context a study makes claims about is tested on its own. A statement about a context that was not tested is an inference, is labelled as one, and is never stated as a result or a conclusion. Amended under RECORD.md 2026-11-15-01. Amended under RECORD.md 2026-12-25-02.
 
 **Confirm Failure Before Applying Fixes:** Translated (E-GD:75). Every assay and analysis runs with controls. A positive control shows the method can detect the effect; a negative control shows it does not detect the effect where none exists. The expected control result is stated before the run. A control that fails in an unexpected way voids the run, not the hypothesis.
 
@@ -96,7 +96,7 @@ Each entry cites its E-GD source as `E-GD:line`, meaning the line of PHILOSOPHY.
 
 ## Workflow and Documentation
 
-**Intent-Driven Engineering:** Translated (E-GD:91). Pre-registration. Before data is collected or read, record the hypothesis, the prediction concrete enough to be wrong, the sample size, the exclusions, the tests and the finish line. A wrong prediction is recorded as wrong, not replaced by what happened.
+**Intent-Driven Engineering:** Translated (E-GD:91). Pre-registration. Before data is collected or read, record the hypothesis, the prediction concrete enough to be wrong, the scope boundary, the baseline, the sample size, the exclusions, the tests, the controls, and the finish line with abort conditions. A wrong prediction is recorded as wrong, not replaced by what happened. Amended under RECORD.md 2026-12-25-02.
 
 **Complete Task Prompts:** Translated (E-GD:93). The protocol that carries work from Planner to Analyst names the role, the data in scope, the closed decisions, the prediction, the tests, the controls and what is out of scope. An Analyst who was not told a decision cannot know it is making one.
 

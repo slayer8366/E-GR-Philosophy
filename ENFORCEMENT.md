@@ -100,7 +100,7 @@ E-GD source: ENFORCEMENT.md line 122 at 7e227d0. Amended under RECORD.md 2026-11
 
 ### Capability Ranges Are Not Operating Envelopes
 
-E-GD source: ENFORCEMENT.md line 126 at 7e227d0. Amended under RECORD.md 2026-11-15-01.
+E-GD source: ENFORCEMENT.md line 126 at 7e227d0. Amended under RECORD.md 2026-11-15-01. Amended under RECORD.md 2026-12-25-02.
 
 **Do:**
 1. The Planner's protocol states the range each instrument or method was validated over, separately from the range the manufacturer states, and says where the validation came from.
@@ -112,7 +112,7 @@ E-GD source: ENFORCEMENT.md line 126 at 7e227d0. Amended under RECORD.md 2026-11
 
 **Example:** An incubator's probe was compared with a reference thermometer between 18 and 25 °C. The protocol sets it to 22 °C. During a hot spell the log shows 27 °C for six hours. Those readings are kept, flagged "outside validated range", and reported with the result. The run is not quietly dropped and the readings are not edited.
 
-**When unclear:** If no validation exists, there is no range to plan inside. Stop and ask the Operator whether to validate first or to run with every result labelled "no validated range".
+**When unclear:** If no validation exists, there is no range to plan inside. Stop and ask the Operator whether to validate first or to leave the work out. Results already produced are kept and labelled "no validated range".
 
 ### Concurrency Awareness
 
@@ -146,17 +146,17 @@ E-GD source: ENFORCEMENT.md line 159 at 7e227d0.
 
 ### Separate Execution Contexts
 
-E-GD source: ENFORCEMENT.md line 164 at 7e227d0. Amended under RECORD.md 2026-11-15-01.
+E-GD source: ENFORCEMENT.md line 164 at 7e227d0. Amended under RECORD.md 2026-11-15-01. Amended under RECORD.md 2026-12-25-02.
 
 **Do:**
 1. Every result is reported with its context named: medium or substrate, vessel, environment (chamber, room, field), scale, and in vitro or in vivo.
 2. The Planner's protocol names a run in each context the study intends to make claims about.
 3. A result from one context is not stated as holding in another. The report says "tested in A; not tested in B".
-4. A statement about a context that was not tested is never reported as a result. Where it has to be made, it is labelled "inferred, not tested" and kept apart from the results.
+4. A statement about a context that was not tested is an inference. It may appear only in the discussion, labelled "inferred, not tested". It is never stated as a result or a conclusion.
 
 **Why:** Organisms and methods behave differently when conditions change, and the change that matters is often one nobody thought to name.
 
-**Example:** A strain colonizes agar quickly. That is reported as fast growth on agar. If the study wants to say anything about grain, the protocol includes a grain run. Without one, "likely fast on grain" may appear only in the discussion, labelled "inferred, not tested".
+**Example:** A strain colonizes agar quickly. That is reported as fast growth on agar. If the study wants to claim anything about grain, the protocol includes a grain run. Without one, "likely fast on grain" may appear only in the discussion, labelled "inferred, not tested", and not among the conclusions.
 
 **When unclear:** If two contexts might count as the same, treat them as different and name both.
 
@@ -178,17 +178,17 @@ E-GD source: ENFORCEMENT.md line 167 at 7e227d0.
 
 ### Checks Decay
 
-E-GD source: ENFORCEMENT.md line 172 at 7e227d0. Amended under RECORD.md 2026-11-15-01.
+E-GD source: ENFORCEMENT.md line 172 at 7e227d0. Amended under RECORD.md 2026-11-15-01. Amended under RECORD.md 2026-12-25-02.
 
 **Do:**
 1. The Planner's protocol states how often each control, calibration and reference material is rerun: every run, every batch, or a stated interval.
 2. The Analyst logs each control run: which control, the date read from a clock, the expected result, the observed result.
-3. A result whose latest control or calibration is older than the stated interval is labelled "control out of date".
+3. The Analyst does not start a run while a control or calibration it depends on is older than the stated interval. The check is rerun first. If a lapse is found afterwards, the result is kept and labelled "control out of date".
 4. A control that gives the same result through a change that should have altered it is flagged to the Operator as possibly not sensitive. The flag is a report. The Analyst does not redesign the control.
 
 **Why:** A control is shown to work when it is run, and nothing keeps it working. Instruments drift, reference cultures degenerate, reagents age. A control that has stopped working looks the same as one that is working.
 
-**Example:** A balance is checked with a reference weight monthly. Yields weighed six weeks after the last check carry "control out of date".
+**Example:** A balance is checked with a reference weight monthly. The Analyst finds that yields were weighed six weeks after the last check. Those yields are kept and labelled "control out of date". The balance is checked before anything else is weighed.
 
 **When unclear:** If the protocol states no interval, stop and ask the Planner. Results already produced carry "no control schedule".
 

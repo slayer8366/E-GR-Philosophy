@@ -27,6 +27,7 @@ The transfer, as first drawn: 21 Carried, 16 Translated, 8 Code-only, 6 New. `ch
 | `ENFORCEMENT.md` | Agents | What the Planner and Analyst do about each principle. The 16 Translated principles so far. |
 | `GLOSSARY.md` | Machines | Headword index against E-GD, checked by script. |
 | `check_transfer.py` | Machines | Verifies GLOSSARY and PHILOSOPHY against E-GD's headwords. |
+| `BACKUP.md` | Agents | The backup made before any merge into `main`. |
 | `RECORD.md` | Both | The append-only record. |
 | `skills/research-evidence-discipline/` | Agents | Evidence rules for research claims. |
 | `skills/egd-analysis-code/` | Agents | The bridge that sends analysis code to E-GD. |
