@@ -918,3 +918,51 @@ Seen and not asked about:
 - The entries of 2026-12-25 carry no `Model` field, for the reason given in 2026-12-24-03.
 
 **Notes:** Written by the Planner. The hash of the commit carrying this entry cannot be written inside it. Next free ID: 2026-12-25-04.
+
+---
+
+**Kind:** intent
+
+**ID:** 2026-12-25-04
+
+**Timestamp:** 2026-12-25T03:34:27Z
+
+**Title:** Independent review of the seven corrected ENFORCEMENT.md entries, the passages changed since b6d4bf2, and BACKUP.md, before the merge into main
+
+**Dispatch-file:** preserved/2026-12-25-04.md
+
+**Change:**
+
+1. reports/2026-12-25-04.md: new file, holding the step 5 review (Fit, Artifacts, A1 to A7, BACKUP.md, anything else, before the merge). Classified and recorded, not fixed.
+2. RECORD.md: append a terminal entry, 2026-12-25-05, closing this intent.
+
+**Scope boundary:** RECORD.md (appended lines only) and the new file reports/2026-12-25-04.md, on branch claude/vibrant-lovelace-zo7dpr. Out of scope, by the dispatch: any change to ENFORCEMENT.md, PHILOSOPHY.md, BOOTSTRAP.md, BACKUP.md, GLOSSARY.md, README.md, check_transfer.py or the skills; existing lines of RECORD.md; existing files under prompts/ and reports/; the nine other entries, except where one of the seven contradicts them; E-GD; the five items deferred in 2026-11-15-02; task T3; merging; a pull request; any push to another branch. By the addendum: E-GD's two later principles. The positive control and the BACKUP.md test run on scratch copies outside the repository and push nothing to GitHub.
+
+**Baseline:** step 1, run again from the start at 2026-12-25T03:34:08Z under the addendum (prompts/preserved/2026-12-25-04-addendum.md).
+
+- 1a: confirmed as restated. Branch at a3eef123f197f3e48f9057869fe8fb49a0f80ae5; bc40b5a is an ancestor; the only files added since are the dispatch and the addendum.
+- 1b: confirmed, with E-GD at f9bb2ac27ab0b6c8f26c10c7a285589ec2c3057d in place of 7e227d0. `counts: Carried 21, Code-only 8, New 6, Translated 16`, `PASS`, exit 0.
+- 1c: confirmed. The remote has five branches; the highest ID on any is 2026-12-25-03.
+- 1d: confirmed. Each of the seven headwords is a `### ` line exactly once.
+- 1e: confirmed. BACKUP.md added; BOOTSTRAP.md, ENFORCEMENT.md, PHILOSOPHY.md, README.md and RECORD.md modified; nothing else.
+- 1f: confirmed. A1, A2, G1 and G2 in reports/2026-11-15-01.md are what 2026-12-25-02 corrects. No misreading found.
+
+**Prediction (outcome, planner):** "1. The check passes against E-GD at 7e227d0 with counts unchanged.
+2. A1, A2, G1 and G2 do not recur as reports/2026-11-15-01.md states them.
+3. G3, G4 and G5 still stand, because nothing was done about them.
+4. In the scratch test of BACKUP.md, a merge prepared before `main` moved is refused when pushed without force.
+5. The review finds at least one new problem the Planner did not see."
+
+**Prediction (mechanism, analyst):** written before the positive control and the scratch test are run.
+
+- Check at commit: this task changes no file the check reads, so it passes with counts unchanged, exit 0.
+- Positive control, Checks Decay entry deleted on a scratch copy: counts line unchanged, because counts come from GLOSSARY.md; exactly one failure, `FAIL: ENFORCEMENT.md: 'Checks Decay' appears 0 times, expected 1`; `1 failure(s)`; exit 1.
+- Step 4a: the first push creates `backup`, and both remote hashes read c8812e8.
+- Step 4b: the push of the prepared merge is rejected, because the remote `main` is no longer an ancestor of it. Exit is not 0 and the remote `main` stays at the second clone's commit.
+- Step 4c: the push to `backup` is rejected as non-fast-forward, because the rewritten `main` does not contain the old one. `backup` stays at its earlier hash, so the two hashes differ and step 3 stops the procedure.
+
+**Finish line:** the report and both record entries are committed and pushed, the check passes on the committed tree, and only RECORD.md and reports/2026-12-25-04.md differ from a3eef12.
+
+**Abort conditions:** a step 1 item does not match; the positive control does not fail with the named message; a file outside the two named changes; a push is refused; or the task needs a decision the dispatch and addendum do not close.
+
+**Notes:** Written by the Analyst, executing the dispatch and its addendum. The operator's go, verbatim, as relayed by the Planner's session: "Confirmed, start the Analyst session with both repos attached". This is the second start. The first stopped at step 1b because 7e227d0 is not in the public E-GD repository. The operator then answered in the Analyst's own session, verbatim: "Accept f9bb2ac". The addendum quotes the operator's fuller answer to the Planner. The planner's prediction 1 is copied exactly and names 7e227d0; it will be judged against f9bb2ac. There is no `Model` field, because this session's rules bar model identifiers in record entries. The wording of Title, Change, Scope boundary, Baseline, Finish line and Abort conditions is the Analyst's, drawn from the dispatch.
