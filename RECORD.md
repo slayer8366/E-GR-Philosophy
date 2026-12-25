@@ -1154,3 +1154,47 @@ Seen and not asked about:
 - The entries carry no `Model` field, for the reason given in 2026-12-24-03.
 
 **Notes:** Written by the Planner. The hash of the commit carrying this entry cannot be written inside it. Next free ID: 2026-12-25-09.
+
+---
+
+**Kind:** intent
+
+**ID:** 2026-12-25-09
+
+**Timestamp:** 2026-12-25T09:54:24Z
+
+**Title:** Check of the passages changed in ecf6117 after the independent review of 2026-12-25-04
+
+**Dispatch-file:** preserved/2026-12-25-09.md
+
+**Change:**
+
+1. reports/2026-12-25-09.md: new file, holding step 5 (closed or not, new faults in the changed text, consequence). Classified and recorded, not fixed.
+2. RECORD.md: append a terminal entry, 2026-12-25-10, closing this intent.
+
+**Scope boundary:** RECORD.md (appended lines only) and the new file reports/2026-12-25-09.md, on branch claude/vibrant-lovelace-zo7dpr. The text under check is `git diff 27ee6bd ecf6117` in ENFORCEMENT.md, PHILOSOPHY.md, BOOTSTRAP.md, BACKUP.md and README.md. Out of scope, by the dispatch: every other file; new faults in unchanged text; the findings listed as OPEN in 2026-12-25-07; E-GD's two later principles; task T3; merging; a pull request; any push to another branch. The scratch test and the power calculation run outside the repository. Nothing in them is pushed to GitHub or committed.
+
+**Baseline:** step 1, run before this entry was written.
+
+- a: confirmed. Branch at 7bc70fe4f19916a0c26eb28eb5e98917df5aa64b; ecf6117 is an ancestor; the only file added since is prompts/preserved/2026-12-25-09.md.
+- b: confirmed, with E-GD at f9bb2ac27ab0b6c8f26c10c7a285589ec2c3057d. `counts: Carried 21, Code-only 8, New 6, Translated 16`, `PASS`, exit 0.
+- c: confirmed. The remote has five branches, and none holds a record entry 2026-12-25-09 or later. The ID appears only as the next free ID in 2026-12-25-08 and in the dispatch.
+- d: confirmed. The diff was read against the places 2026-12-25-06 names. Nothing else is touched.
+
+**Prediction (outcome, planner):** "1. G3, G4, G5, H1, H2, H4, H5, B1 to B7, C1 and C2 do not recur as reports/2026-12-25-04.md states them.
+2. In the scratch test, an agent following BACKUP.md stops at step 5 both when `main` moved forward and when it moved backward before the reading.
+3. The Example's power of about 80% is confirmed by a separate calculation.
+4. The check finds at least one new problem the Planner did not see, and none that contradicts a closed decision."
+
+**Prediction (mechanism, analyst):** written before the scratch test and the calculation are run.
+
+- Normal merge: the push of c8812e8 creates `backup`; both hashes read c8812e8; step 5's reading equals the noted hash; the push of the merge commit is accepted; `backup` stays at c8812e8.
+- `main` moved forward before step 5's reading: the reading differs from the noted hash, so the procedure stops before any push. Starting again at step 1, the push to `backup` is a fast-forward and is accepted.
+- `main` moved backward before step 5's reading: the reading differs, so the procedure stops before any push. Starting again at step 1, the push to `backup` is refused as non-fast-forward, because `backup` already holds the newer commit, so it stops at step 3.
+- Power, Fisher's exact test, two-sided, 0.05, 80% against 20%: between 0.79 and 0.83 with 12 per group; between 0.60 and 0.72 with 10 per group.
+
+**Finish line:** the report and both record entries are pushed, the check passes on the committed tree, and nothing else differs from 7bc70fe.
+
+**Abort conditions:** a step 1 item does not match, a push is refused, another file changes, or a decision is needed that the dispatch does not close.
+
+**Notes:** Written by the Analyst. The operator's go, verbatim, as relayed by the Planner's session: "Approved, commit it and start the fresh Analyst check". The relay says the dispatch text itself was not shown to the operator before it was committed. The changed passages and 2026-12-25-08 had been read before these predictions were written, so the 12-per-group range was not made blind to the Planner's 0.812. There is no `Model` field, because this session's rules bar model identifiers in record entries. The wording of Title, Change, Scope boundary, Baseline, Finish line and Abort conditions is the Analyst's, drawn from the dispatch.
