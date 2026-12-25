@@ -96,7 +96,7 @@ Each entry cites its E-GD source as `E-GD:line`, meaning the line of PHILOSOPHY.
 
 ## Workflow and Documentation
 
-**Intent-Driven Engineering:** Translated (E-GD:91). Pre-registration. Before data is collected or read, record the hypothesis, the prediction concrete enough to be wrong, the scope boundary, the baseline, the sample size, the exclusions, the tests, the controls, and the finish line with abort conditions. A wrong prediction is recorded as wrong, not replaced by what happened. Amended under RECORD.md 2026-12-25-02.
+**Intent-Driven Engineering:** Translated (E-GD:91). Pre-registration. Before data is collected or read, record the hypothesis, the prediction concrete enough to be wrong, the scope boundary, the baseline, the sample size and how it was chosen, the exclusions, the tests and their thresholds, the controls, and the finish line with abort conditions. A wrong prediction is recorded as wrong, not replaced by what happened. Amended under RECORD.md 2026-12-25-02. Amended under RECORD.md 2026-12-25-07.
 
 **Complete Task Prompts:** Translated (E-GD:93). The protocol that carries work from Planner to Analyst names the role, the data in scope, the closed decisions, the prediction, the tests, the controls and what is out of scope. An Analyst who was not told a decision cannot know it is making one.
 

@@ -34,6 +34,8 @@ The transfer, as first drawn: 21 Carried, 16 Translated, 8 Code-only, 6 New. `ch
 
 Running the check: `python3 check_transfer.py PATH/TO/E-GD-Philosophy/PHILOSOPHY.md`
 
+Use E-GD at commit `f9bb2ac`. E-GD's public history was rewritten in December 2026, and the commit cited here as `7e227d0` is now `f9bb2ac` (E-GD `COMMIT-MAP.tsv`). Later versions of E-GD have more principles, so the check fails against them.
+
 ## Not yet here
 
 ENFORCEMENT.md entries for the Carried principles, PROTOCOL.md, onboarding, role profiles, a CLAUDE.md, and a license. Each comes under its own record entry.

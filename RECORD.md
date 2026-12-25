@@ -1085,3 +1085,72 @@ Seen and not asked about:
 **Abort conditions:** a passage to be replaced is not found exactly once, any other line changes, the check fails, or a push is refused.
 
 **Notes:** Written by the Planner, who also executes this task under the operator's words quoted in 2026-12-25-07. The role split is not held in this session. There is no dispatch file. A separate Analyst check of the changed passages follows under its own dispatch.
+
+---
+
+**Kind:** decision
+
+**ID:** 2026-12-25-07
+
+**Timestamp:** 2026-12-25T09:52:08Z
+
+**Title:** Rulings on exploratory analysis and on overdue controls that fail; the wording of the corrections from reports/2026-12-25-04.md is approved
+
+**Exchange A, what the operator was told:** on H1, "exploratory work is allowed only after the Planner writes it into a protocol and you approve it. The Analyst never starts one on its own." On H2, "everything since the last passing check stays in the data, marked "control failed", and isn't reported as findings." Then: "Do you accept my recommendations on exploratory analysis and failed overdue controls, and should I draft the correction wording for your review?"
+
+**Exchange A, the operator, verbatim:** "I accept them, and yes"
+
+**Exchange B, what the operator was told:** the full replacement wording for every passage changed under 2026-12-25-06. Also that the biology in the Intent-Driven Engineering Example is a placeholder and only its power was calculated; that H2 is strict by design; and the limit given below. Then: "Do you approve this wording, and should I commit it to `claude/vibrant-lovelace-zo7dpr`?"
+
+**Exchange B, the operator, verbatim:** "Approved, commit it and start the fresh Analyst check"
+
+**What it sets:**
+
+1. H1. An exploratory analysis is run only after the Planner writes it into a protocol, it has its own record entry, and the Operator approves it. The Analyst never starts one.
+2. H2. When an overdue control is rerun and fails, every result since its last passing check is kept, marked "control failed", and not reported as a finding.
+3. The BACKUP.md procedure as now worded, carried out by the Planner. It replaces the procedure approved in 2026-12-24-02. That entry's ruling on where backups are kept, its limits and its open item still stand.
+4. The wording for G3, G4, G5, H4 and H5, and the pointers to E-GD at f9bb2ac (C1, C2).
+5. The go for a fresh Analyst check of the changed passages.
+
+**Limit:** `main` can still move between BACKUP.md step 5's reading and the push. A forward move makes the push fail. A backward move in that moment might not.
+
+**Supersedes:** the passages named in 2026-12-25-06, as they stood at 27ee6bd. Their old wording stays readable there.
+
+**OPEN:** findings H3, H6, H7, C3, C4 and A3 to A6; the five items deferred in 2026-11-15-02; the operator's confirmation of the seven entries, read in full; a backup kept outside GitHub; and whether E-GR adopts E-GD's two later principles, Independent Review and Verify Premises Before Building.
+
+**Not authorised by this:** merging, or creating the `backup` branch on the remote.
+
+**Who decided:** the operator. The recommendations and the wording were the Planner's, shown before approval.
+
+**Notes:** Written by the Planner in the session in which both exchanges took place. The times of the operator's messages were not available and are not given.
+
+---
+
+**Kind:** terminal
+
+**ID:** 2026-12-25-08
+
+**Timestamp:** 2026-12-25T09:52:08Z
+
+**Closes:** 2026-12-25-06
+
+**Outcome:** completed
+
+**Observed:**
+
+- The intent was committed alone and pushed first; `git ls-remote` showed the branch at bca839f6c71da63499231f62900809c8fd5df49d.
+- The edits were made by a script that required each old passage to occur exactly once and each new one exactly once afterwards. BACKUP.md was rewritten below its opening line. The script finished without error.
+- The changed line numbers in the diff against 27ee6bd were read. They fall only in the places 2026-12-25-06 names.
+- `check_transfer.py` against E-GD's PHILOSOPHY.md at f9bb2ac: `counts: Carried 21, Code-only 8, New 6, Translated 16`, `PASS`, exit 0.
+- Positive control, scratch copy with the Checks Decay heading misspelled: 2 failures, as in 2026-12-25-03.
+- The Example's power, computed exactly for Fisher's two-sided test at 0.05 with 12 per group: 0.812 for 80% against 20%.
+- Prediction (outcome, planner): right on every part.
+
+**Deviations:**
+
+- BACKUP.md's opening line still cites only 2026-12-24-02. The wording below it is approved in 2026-12-25-07. The operator was told that line would not change, so it was left.
+- The power figure assumes 12 jars scored per group. The Example lets up to two contaminated jars per group be excluded, which lowers it. The lower figure was not computed.
+- The new BACKUP.md steps were not tried on a scratch copy. That is left to the Analyst check.
+- The entries carry no `Model` field, for the reason given in 2026-12-24-03.
+
+**Notes:** Written by the Planner. The hash of the commit carrying this entry cannot be written inside it. Next free ID: 2026-12-25-09.

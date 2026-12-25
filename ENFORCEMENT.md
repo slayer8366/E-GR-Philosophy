@@ -11,7 +11,7 @@ Every entry has four parts, so that any model can follow it from the page:
 
 ## Coverage
 
-This document holds entries for the 16 Translated principles, added under RECORD.md 2026-11-14-07. The 21 Carried principles have no entry here yet: for those, follow the E-GD enforcement entry of the same name (slayer8366/E-GD-Philosophy, `ENFORCEMENT.md` at 7e227d0), read in the research terms of E-GR's `PHILOSOPHY.md`, and flag any place it does not fit. The 8 Code-only principles are enforced by E-GD through `skills/egd-analysis-code`.
+This document holds entries for the 16 Translated principles, added under RECORD.md 2026-11-14-07. The 21 Carried principles have no entry here yet: for those, follow the E-GD enforcement entry of the same name (slayer8366/E-GD-Philosophy, `ENFORCEMENT.md` at f9bb2ac), read in the research terms of E-GR's `PHILOSOPHY.md`, and flag any place it does not fit. The 8 Code-only principles are enforced by E-GD through `skills/egd-analysis-code`.
 
 ## Precedence
 
@@ -84,7 +84,7 @@ E-GD source: ENFORCEMENT.md line 118 at 7e227d0.
 
 ### Truthful Interface Contracts
 
-E-GD source: ENFORCEMENT.md line 122 at 7e227d0. Amended under RECORD.md 2026-11-15-01.
+E-GD source: ENFORCEMENT.md line 122 at 7e227d0. Amended under RECORD.md 2026-11-15-01. Amended under RECORD.md 2026-12-25-07.
 
 **Do:**
 1. The Planner's protocol states, for each assay or instrument, its limit of detection and what it cannot tell apart.
@@ -96,7 +96,7 @@ E-GD source: ENFORCEMENT.md line 122 at 7e227d0. Amended under RECORD.md 2026-11
 
 **Example:** An assay finds a compound below its limit in 3 of 12 samples. The table shows "<LOD" three times, and the report says how the mean treated those three, as the protocol specified.
 
-**When unclear:** If the protocol does not state the limit, stop and ask the Planner. Results already produced carry "limit of detection not established".
+**When unclear:** If the protocol does not state the limit, stop and ask the Planner. If no limit has been established, the Operator decides whether to establish it first or leave the work out. Results already produced carry "limit of detection not established".
 
 ### Capability Ranges Are Not Operating Envelopes
 
@@ -178,19 +178,20 @@ E-GD source: ENFORCEMENT.md line 167 at 7e227d0.
 
 ### Checks Decay
 
-E-GD source: ENFORCEMENT.md line 172 at 7e227d0. Amended under RECORD.md 2026-11-15-01. Amended under RECORD.md 2026-12-25-02.
+E-GD source: ENFORCEMENT.md line 172 at 7e227d0. Amended under RECORD.md 2026-11-15-01. Amended under RECORD.md 2026-12-25-02. Amended under RECORD.md 2026-12-25-07.
 
 **Do:**
 1. The Planner's protocol states how often each control, calibration and reference material is rerun: every run, every batch, or a stated interval.
 2. The Analyst logs each control run: which control, the date read from a clock, the expected result, the observed result.
 3. The Analyst does not start a run while a control or calibration it depends on is older than the stated interval. The check is rerun first. If a lapse is found afterwards, the result is kept and labelled "control out of date".
-4. A control that gives the same result through a change that should have altered it is flagged to the Operator as possibly not sensitive. The flag is a report. The Analyst does not redesign the control.
+4. If an overdue control or calibration is rerun and fails, every result since its last passing check is kept in the data, marked "control failed", and not reported as a finding. The report says how many results this covers and why.
+5. A control that gives the same result through a change that should have altered it is flagged to the Operator as possibly not sensitive. The flag is a report. The Analyst does not redesign the control.
 
 **Why:** A control is shown to work when it is run, and nothing keeps it working. Instruments drift, reference cultures degenerate, reagents age. A control that has stopped working looks the same as one that is working.
 
-**Example:** A balance is checked with a reference weight monthly. The Analyst finds that yields were weighed six weeks after the last check. Those yields are kept and labelled "control out of date". The balance is checked before anything else is weighed.
+**Example:** A balance is checked with a reference weight monthly. The Analyst finds that yields were weighed six weeks after the last check. Those yields are kept and labelled "control out of date". The balance is checked before anything else is weighed. If that check fails, every yield weighed since the last passing check is marked "control failed" and is not reported as a finding.
 
-**When unclear:** If the protocol states no interval, stop and ask the Planner. Results already produced carry "no control schedule".
+**When unclear:** If the protocol states no interval, stop and ask the Planner. If no interval has been established, the Operator decides whether to set one first or leave the work out. Results already produced carry "no control schedule".
 
 ### Data-Driven Debugging
 
@@ -208,13 +209,13 @@ E-GD source: ENFORCEMENT.md line 188 at 7e227d0.
 
 ### Validate Real Event Paths
 
-E-GD source: ENFORCEMENT.md line 191 at 7e227d0. Amended under RECORD.md 2026-11-15-01.
+E-GD source: ENFORCEMENT.md line 191 at 7e227d0. Amended under RECORD.md 2026-11-15-01. Amended under RECORD.md 2026-12-25-07.
 
 **Do:**
 1. The Planner's protocol says what material and conditions each method was validated on.
-2. The Planner does not plan to use a method on material unlike what it was validated on. The protocol first names a validation step on material like the real samples.
-3. The Analyst reports every difference found between that material and the samples actually run: matrix, range, handling, age.
-4. Results already produced on material that turned out to differ are kept, and carry "validated on" followed by the validated material and "only", wherever they appear.
+2. The Planner does not plan to use a method on material, or under conditions, unlike those it was validated on. The protocol first names a validation step on material and under conditions like the real ones.
+3. The Analyst reports every difference found between the validation and the samples actually run: matrix, range, handling, age, and conditions.
+4. Results already produced on material or under conditions that turned out to differ are kept, and carry "validated on" followed by the validated material or conditions and "only", wherever they appear.
 
 **Why:** A method that works on clean reference material has been tested on clean reference material. Real samples are older, mixed, degraded or contaminated, and that is where methods fail. Results that already exist are kept because discarding them hides what was done.
 
@@ -240,20 +241,20 @@ E-GD source: ENFORCEMENT.md line 194 at 7e227d0.
 
 ### Intent-Driven Engineering
 
-E-GD source: ENFORCEMENT.md line 209 at 7e227d0. Amended under RECORD.md 2026-11-15-01.
+E-GD source: ENFORCEMENT.md line 209 at 7e227d0. Amended under RECORD.md 2026-11-15-01. Amended under RECORD.md 2026-12-25-07.
 
 **Do:**
 1. Before any data is collected or opened for a result, a pre-registration entry in `RECORD.md` states: the hypothesis; a prediction concrete enough to be wrong; the scope boundary (the data and questions the study covers, and what it leaves out); the baseline (the state of the data and materials before the study starts); the sample size and how it was chosen; the exclusions; the tests and thresholds; the controls; the finish line and the abort conditions. If any is missing, no data is touched.
 2. The entry is committed and pushed before the data is read.
 3. One entry per study or analysis, not per step. Work outside its stated scope needs a new entry.
 4. Afterwards, the result is compared with the prediction. A wrong prediction is recorded as wrong, with what was observed. It is never rewritten.
-5. An analysis not in the pre-registration is allowed only when labelled exploratory and reported apart.
+5. The Analyst never starts an analysis that is not in the pre-registration. An exploratory analysis is run only after the Planner writes it into a protocol, it has its own record entry, and the Operator approves it. Its result is labelled exploratory and reported apart.
 
 **Why:** Thresholds, exclusions and tests chosen after the data is seen can produce almost any result. A prediction that could not have been wrong confirms nothing. The scope boundary shows later whether work strayed, and the baseline shows what changed. Writing them down first, where they cannot be changed, is what makes the result mean something.
 
-**Example:** "Prediction: cultures five or more transfers from the master fruit in fewer than half of jars; cultures two or fewer transfers from the master fruit in more than half. Scope: one strain, one substrate; no claim about other strains. Baseline: 24 jars inoculated on one day from cultures whose transfer counts are logged. Six jars per cell. Contaminated jars are excluded, counted and reported."
+**Example:** "Hypothesis: repeated transfer lowers fruiting. Prediction: about 20% of high-transfer jars fruit (five or more transfers from the master) and about 80% of low-transfer jars (two or fewer). Scope: one strain, one substrate; no claim about other strains. Baseline: 24 cultures with logged transfer counts, one jar from each, inoculated on one day. Sample size: 12 jars per group, which gives about 80% power for that difference. Exclusions: contaminated jars, counted and reported. Test: Fisher's exact test, two-sided, threshold 0.05. Controls: jars from the master culture should fruit; uninoculated jars should show no growth. Finish line: all jars scored on day 60. Abort: a control fails, or more than two jars in either group are contaminated."
 
-**When unclear:** If data was seen before the entry was written, say so in the entry. The result is labelled "not pre-registered".
+**When unclear:** No one opens data knowingly before the entry is written. If data turns out to have been seen first, stop, tell the Operator, and say so in the entry. The result is labelled "not pre-registered".
 
 ### Complete Task Prompts
 
