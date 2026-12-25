@@ -1198,3 +1198,85 @@ Seen and not asked about:
 **Abort conditions:** a step 1 item does not match, a push is refused, another file changes, or a decision is needed that the dispatch does not close.
 
 **Notes:** Written by the Analyst. The operator's go, verbatim, as relayed by the Planner's session: "Approved, commit it and start the fresh Analyst check". The relay says the dispatch text itself was not shown to the operator before it was committed. The changed passages and 2026-12-25-08 had been read before these predictions were written, so the 12-per-group range was not made blind to the Planner's 0.812. There is no `Model` field, because this session's rules bar model identifiers in record entries. The wording of Title, Change, Scope boundary, Baseline, Finish line and Abort conditions is the Analyst's, drawn from the dispatch.
+
+---
+
+**Kind:** terminal
+
+**ID:** 2026-12-25-10
+
+**Timestamp:** 2026-12-25T09:56:09Z
+
+**Closes:** 2026-12-25-09
+
+**Outcome:** completed
+
+**Report-file:** reports/2026-12-25-09.md
+
+**Observed:**
+
+Step 1, before the intent was written:
+
+- a. Confirmed. Branch at 7bc70fe4f19916a0c26eb28eb5e98917df5aa64b, ecf6117 an ancestor, only the dispatch added since.
+- b. Confirmed at f9bb2ac27ab0b6c8f26c10c7a285589ec2c3057d.
+- c. Confirmed. Five branches on the remote; highest record ID 2026-12-25-08.
+- d. Confirmed.
+
+The intent was committed alone and pushed first; `git ls-remote` showed the branch at 61195f0253dfed2bf47685b41826e27e8dce66bf.
+
+Check runs, in order:
+
+1. Step 1b, tree at 7bc70fe: `counts: Carried 21, Code-only 8, New 6, Translated 16`, `PASS`, exit 0.
+2. Intent entry appended, before its commit: same output, exit 0.
+3. Against the three later versions of E-GD's PHILOSOPHY.md, for C2: 982508e `3 failure(s)`, fe12321 `5 failure(s)`, 181b80d `5 failure(s)`.
+4. At commit: see below.
+
+Step 3, three scratch bare clones, each the only remote of its working clones; commit merged 61195f0:
+
+- Normal: `backup` created; both hashes c8812e88f071ffe7a630d32a1c64c4cd4bf98532; step 5 reading equal; merge e54f0969f665396b1c682e8818e25e0420823698 pushed, exit 0; entry pushed to a working branch.
+- `main` moved forward to 5c476069d2acd179051bc20ea10fd574311cd5f3: reading differs, stopped at step 5. From step 1 again, `backup` accepted the new hash, exit 0.
+- `main` moved backward to 1bd7f1801198bff0356bb68dbdf494e4f3924ef5: reading differs, stopped at step 5. From step 1 again, push to `backup` refused, `(non-fast-forward)`, exit 1; stopped at step 3.
+- GitHub after the test: no `backup` branch, `main` at c8812e88f071ffe7a630d32a1c64c4cd4bf98532.
+
+Step 4, exact enumeration by the Analyst's own code: power 0.812 with 12 per group, 0.635 with 10.
+
+Step 5: of the 16 findings, 14 closed, B7 and C1 closed in part, none still open. New findings N1 to N11.
+
+Predictions:
+
+- Planner 1: right for 14 of 16. Partly wrong for B7 (the kind of entry is still not given) and C1 (other citations of 7e227d0 remain).
+- Planner 2: right in both cases.
+- Planner 3: right, 0.812.
+- Planner 4: right, so far as the record shows. N1 to N6 and N9 to N11 are not in the earlier reports or entries. N7 and N8 are partly noted in 2026-12-25-08. None contradicts a closed decision.
+- Analyst mechanism: right on every part.
+
+At commit, read after this entry was written:
+
+- Check on the tree as committed: `counts: Carried 21, Code-only 8, New 6, Translated 16`, `PASS`, exit 0.
+- Append-only count, `git diff HEAD -- RECORD.md | grep -c '^-[^-]'`: 0.
+- `git status --short`: `M  RECORD.md`, `A  reports/2026-12-25-09.md` (staged), and nothing else.
+
+**Deviations:**
+
+Could not verify:
+
+- The operator's words, which were read from the Planner's relay and from 2026-12-25-07.
+- GitHub's own behaviour in the step 3 cases. The test used local bare repositories.
+- The move of `main` between step 5's reading and the push. It was not tested.
+- That f9bb2ac holds the same text as 7e227d0. This rests on E-GD's record.
+- Every classification in the report is a reading, not a measurement.
+
+Decided by the Analyst:
+
+- In step 3: a fresh clone per case; the operator's gos taken as given; the merge prepared on a detached checkout of the noted hash; the commit merged named by hash; a new working branch for step 6's entry; steps 1 to 3 run again after each stop, because step 5 says that is how to start again.
+- The two-sided p-value sums every table no more likely than the one observed.
+- N6's 20% and 49% assume that master jars fruit at the low-transfer rate.
+- The `Model` field is left out, for the reason in the intent's Notes. The commit messages carry a co-author line that names a model, as the earlier commits on this branch do.
+- The report's N numbering and the wording of the free-text fields.
+
+Noticed and not asked about:
+
+- BACKUP.md does not say what to do if the merge has conflicts. None arose, because `main` is an ancestor of this branch.
+- N11's claim is older than this change. It is reported because the changed line carries it.
+
+**Notes:** Written by the Analyst. The last three results were filled in as expected and then confirmed by running the commands on the staged tree before the commit. The hash of the commit carrying this entry cannot be written inside it. Next free ID: 2026-12-25-11.
