@@ -966,3 +966,91 @@ Seen and not asked about:
 **Abort conditions:** a step 1 item does not match; the positive control does not fail with the named message; a file outside the two named changes; a push is refused; or the task needs a decision the dispatch and addendum do not close.
 
 **Notes:** Written by the Analyst, executing the dispatch and its addendum. The operator's go, verbatim, as relayed by the Planner's session: "Confirmed, start the Analyst session with both repos attached". This is the second start. The first stopped at step 1b because 7e227d0 is not in the public E-GD repository. The operator then answered in the Analyst's own session, verbatim: "Accept f9bb2ac". The addendum quotes the operator's fuller answer to the Planner. The planner's prediction 1 is copied exactly and names 7e227d0; it will be judged against f9bb2ac. There is no `Model` field, because this session's rules bar model identifiers in record entries. The wording of Title, Change, Scope boundary, Baseline, Finish line and Abort conditions is the Analyst's, drawn from the dispatch.
+
+---
+
+**Kind:** terminal
+
+**ID:** 2026-12-25-05
+
+**Timestamp:** 2026-12-25T03:36:54Z
+
+**Closes:** 2026-12-25-04
+
+**Outcome:** completed
+
+**Report-file:** reports/2026-12-25-04.md
+
+**Observed:**
+
+The first start, and why it stopped: at 2026-12-25T03:09:14Z step 1b could not be run, because E-GD's public repository does not hold 7e227d0. A fetch by full hash returned "not our ref". E-GD's RECORD.md 2026-11-28-117 and -121 say its history was rewritten to remove personal details and republished on 2026-12-09. COMMIT-MAP.tsv line 178 pairs 7e227d048e30e13e79151dbce4a8339cee4970b3 with f9bb2ac27ab0b6c8f26c10c7a285589ec2c3057d. Nothing was written to the repository at that stop. The operator accepted f9bb2ac, and the Planner committed the addendum at a3eef12.
+
+Step 1, run again from the start at 2026-12-25T03:34:08Z:
+
+- a. Confirmed as the addendum restates it.
+- b. Confirmed at f9bb2ac.
+- c. Confirmed. Highest ID on any remote branch before this task: 2026-12-25-03.
+- d. Confirmed. Each headword once.
+- e. Confirmed.
+- f. Confirmed. The Planner misread none of A1, A2, G1 and G2.
+
+Check runs, in order:
+
+1. First start, against E-GD's current head bca3b87, because the checkout of 7e227d0 had failed: 47 headwords read, `5 failure(s)`, exit 1. Not a run of step 1b.
+2. First start, diagnostic, against f9bb2ac: `counts: Carried 21, Code-only 8, New 6, Translated 16`, `PASS`, exit 0.
+3. After the operator's acceptance and before the addendum was read, against f9bb2ac: same output, exit 0.
+4. Step 1b, tree at a3eef12: same output, exit 0.
+5. Intent entry appended, before its commit: same output, `PASS`; the exit code was not printed.
+6. Positive control, scratch copy with the Checks Decay entry deleted: counts line unchanged, `FAIL: ENFORCEMENT.md: 'Checks Decay' appears 0 times, expected 1`, `1 failure(s)`, exit 1.
+7. Scratch copy restored: `PASS`, exit 0.
+8. At commit: see below.
+
+Step 4, on a scratch bare clone; the working clones had it as their only remote:
+
+- a. `git fetch origin`, then `git push origin c8812e88f071ffe7a630d32a1c64c4cd4bf98532:refs/heads/backup`: new branch, exit 0. `git ls-remote origin refs/heads/main refs/heads/backup`: both c8812e88f071ffe7a630d32a1c64c4cd4bf98532.
+- b. `git merge --no-ff` of the reviewed branch prepared; `main` moved to 2eb655c from the second clone; `git push origin main`: `! [rejected] main -> main (fetch first)`, exit 1.
+- c. `main` rewritten to d74dda1 and force-pushed from the second clone. The output `+ 2eb655c...d74dda1` shows the remote `main` was at 2eb655c until then. Steps 1 to 3 again: push to `backup` `! [rejected] (non-fast-forward)`, exit 1; `backup` c8812e8, `main` d74dda1.
+- d. Steps 1 to 3 nearly; steps 4 and 5 not without guessing. The places are B1 to B7 in the report.
+
+GitHub after the test: no `backup` branch, `main` at c8812e88f071ffe7a630d32a1c64c4cd4bf98532.
+
+Predictions:
+
+- Planner 1: right against f9bb2ac. It names 7e227d0, which could not be tested.
+- Planner 2: right. A narrower remainder of A2 is recorded as H4.
+- Planner 3: right.
+- Planner 4: right.
+- Planner 5: right, so far as the record shows. H1 to H7 and B1 to B7 are not in either earlier report or in RECORD.md. Whether the Planner had seen any of them and not written it down cannot be known from here.
+- Analyst mechanism: right on every part. For 4b, the remote `main` staying in place was read from the later push output in 4c, not at the time.
+
+Review: Fit, G1 and G2 do not recur, G3 to G5 stand, seven new rows H1 to H7. Artifacts, 7 rows: 5 artifact, 2 partial (BACKUP.md steps 3 and 4), 0 none. A1 and A2 closed; A3 to A6 open; A7 not a fault. BACKUP.md, B1 to B7. Anything else, C1 to C4.
+
+At commit, read after this entry was written:
+
+- Check on the tree as committed: `counts: Carried 21, Code-only 8, New 6, Translated 16`, `PASS`, exit 0.
+- Append-only count, `git diff HEAD -- RECORD.md | grep -c '^-[^-]'`: 0.
+- `git status --short`: `M  RECORD.md`, `A  reports/2026-12-25-04.md` (staged), and nothing else.
+
+**Deviations:**
+
+Could not verify:
+
+- That f9bb2ac holds the same text as 7e227d0. This rests on E-GD's record.
+- The operator's answers to the Planner, which were read from the dispatch, the addendum and the Planner's messages. "Accept f9bb2ac" was given in this session directly.
+- GitHub's own behaviour in the step 4 cases. The test used a local bare repository.
+- Every classification in the report is a reading, not a measurement.
+
+Decided by the Analyst:
+
+- At the first stop, no abort entry was written, because the dispatch says to stop and say so when E-GD is missing, and an entry would have used the IDs named for this task.
+- In step 4: `origin/main` as the hash to note, `refs/heads/backup` as the push target, `--no-ff` for the merge, and a rewritten `main` made as a new commit with c8812e8's files and c8812e8's parent.
+- The `Model` field is left out, for the reason in the intent's Notes. The commit messages carry a co-author line that names a model, as the earlier commits on this branch do.
+- The wording of the free-text fields, and the report's H, B and C numbering.
+
+Seen and not asked about:
+
+- A helper in the step 4 script had a wrong path, so the remote heads were not printed during 4b and 4c. The commands named above were not affected.
+- RECORD.md 2026-12-25-02 was read before the seven entries were reviewed, so the reading was not blind to how A1, A2, G1 and G2 were corrected. The two reports were opened only after the Analyst's own points were written down.
+- 7e227d0 is cited in places outside this review, and E-GD's current head fails the check (report C1 and C2).
+
+**Notes:** Written by the Analyst. The last three results were filled in from runs made after the rest of this entry was written, and the check was run once more on the final text. The hash of the commit carrying this entry cannot be written inside it. Next free ID: 2026-12-25-06.
