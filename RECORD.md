@@ -1054,3 +1054,34 @@ Seen and not asked about:
 - 7e227d0 is cited in places outside this review, and E-GD's current head fails the check (report C1 and C2).
 
 **Notes:** Written by the Analyst. The last three results were filled in from runs made after the rest of this entry was written, and the check was run once more on the final text. The hash of the commit carrying this entry cannot be written inside it. Next free ID: 2026-12-25-06.
+
+---
+
+**Kind:** intent
+
+**ID:** 2026-12-25-06
+
+**Timestamp:** 2026-12-25T09:51:28Z
+
+**Title:** Corrections for findings G3 to G5, H1, H2, H4, H5, B1 to B7, C1 and C2 of reports/2026-12-25-04.md
+
+**Change:**
+
+1. RECORD.md: append a decision entry, 2026-12-25-07, holding the operator's rulings on H1 and H2 and the approval of the wording.
+2. ENFORCEMENT.md: the E-GD commit in Coverage (C1); Truthful Interface Contracts When unclear (G4); Checks Decay new Do 4, old Do 4 renumbered 5, Example and When unclear (H2, G4); Validate Real Event Paths Do 2 to 4 (G3); Intent-Driven Engineering Do 5, Example and When unclear (H1, H5, G5); an amendment note citing 2026-12-25-07 in each of the four entries.
+3. PHILOSOPHY.md line 99 and BOOTSTRAP.md item 1: how the sample size was chosen, and thresholds (H4), with an amendment note on line 99.
+4. BACKUP.md: everything below its opening line (B1 to B7).
+5. README.md: a paragraph after "Running the check" (C1, C2).
+6. RECORD.md: append a terminal entry, 2026-12-25-08, closing this intent.
+
+**Scope boundary:** the places named above, on branch claude/vibrant-lovelace-zo7dpr. Out of scope: every other finding of reports/2026-12-25-04.md; every other line of these files; merging, creating the `backup` branch, a pull request, and task T3.
+
+**Baseline:** branch at 27ee6bd, clean and equal to the remote. RECORD.md ends at 2026-12-25-05.
+
+**Prediction (outcome, planner):** each replaced passage is found exactly once and becomes the approved wording; nothing else in these files differs from 27ee6bd; no existing line of RECORD.md is removed or changed; check_transfer.py against E-GD at f9bb2ac passes with counts unchanged.
+
+**Finish line:** the prediction's comparisons are run and recorded, both commits are pushed, and the branch is confirmed with `git ls-remote`.
+
+**Abort conditions:** a passage to be replaced is not found exactly once, any other line changes, the check fails, or a push is refused.
+
+**Notes:** Written by the Planner, who also executes this task under the operator's words quoted in 2026-12-25-07. The role split is not held in this session. There is no dispatch file. A separate Analyst check of the changed passages follows under its own dispatch.
