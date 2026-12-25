@@ -822,3 +822,34 @@ Seen and not asked about:
 - BACKUP.md is not named in README.md or BOOTSTRAP.md, which were out of scope. An agent that loads only BOOTSTRAP.md will not learn of the procedure.
 
 **Notes:** Written by the Planner. The hash of the commit carrying this entry cannot be written inside it. Next free ID: 2026-12-24-04.
+
+---
+
+**Kind:** intent
+
+**ID:** 2026-12-25-01
+
+**Timestamp:** 2026-12-25T02:58:36Z
+
+**Title:** Corrections for findings A1, G1, G2 and A2 of reports/2026-11-15-01.md, and pointers to BACKUP.md
+
+**Change:**
+
+1. RECORD.md: append a decision entry, 2026-12-25-02, holding the operator's ruling on A1 and the approval of the wording.
+2. ENFORCEMENT.md: Separate Execution Contexts Do 4 and Example (A1); Capability Ranges Are Not Operating Envelopes When unclear (G1); Checks Decay Do 3 and Example (G2); an amendment note citing 2026-12-25-02 in each of the three.
+3. PHILOSOPHY.md: the last sentence of line 81 (A1) and the second sentence of line 99 (A2), with the same amendment note on both lines.
+4. BOOTSTRAP.md: item 1 (A2) and a new item 13 pointing at BACKUP.md.
+5. README.md: a table row for BACKUP.md.
+6. RECORD.md: append a terminal entry, 2026-12-25-03, closing this intent.
+
+**Scope boundary:** the places named above, on branch claude/vibrant-lovelace-zo7dpr. Out of scope: findings G3 to G5, A3 to A6 and the deferred partial Artifacts rows; every other line of these files; merging, creating the `backup` branch, a pull request, and task T3.
+
+**Baseline:** branch at 7f3d1d5, clean and equal to the remote. RECORD.md ends at 2026-12-24-03.
+
+**Prediction (outcome, planner):** each replaced passage equals the approved wording and occurs once; only the named files and lines differ from 7f3d1d5; no existing line of RECORD.md is removed or changed; ENFORCEMENT.md still has 16 entries with each label once, and headwords are unchanged.
+
+**Finish line:** the prediction's comparisons are run and recorded, both commits are pushed, and the branch is confirmed with `git ls-remote`.
+
+**Abort conditions:** a passage to be replaced is not found exactly once, any other line changes, a check fails, or a push is refused.
+
+**Notes:** Written by the Planner, who also executes this task under the operator's words quoted in 2026-12-25-02. The role split is not held in this session. There is no dispatch file. The date in the IDs is the UTC date.
